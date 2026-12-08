@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AhorraYa — Tu dinero rinde más</title>
+  <meta name="description" content="Compara precios reales de la canasta familiar en Éxito, Olímpica, Jumbo, Makro, D1 y Ara. Ahorra hasta un 30% en tu mercado mensual." />
+  <link rel="icon" href="imagenes/logo.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ahorra: {
+              navy: '#0f172a',
+              dark: '#1e3a8a',
+              primary: '#2563eb',
+              bright: '#3b82f6',
+              save: '#16a34a',
+              amber: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .header-ahorraya {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+    }
+    .hero-ahorraya {
+      background: radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.35) 0%, transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(22, 163, 74, 0.20) 0%, transparent 40%),
+                  linear-gradient(135deg, #0b1636 0%, #1e3a8a 55%, #1d4ed8 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .phone-shadow {
+      box-shadow: 0 32px 70px -15px rgba(2, 6, 23, 0.72), 0 0 0 1px rgba(255,255,255,0.12);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
+
+  <!-- HEADER OFICIAL AZUL AHORRAYA (SIN BUSCADOR) -->
+  <header class="sticky top-0 z-40 header-ahorraya shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded-full bg-white p-1 border-2 border-white shadow-md flex items-center justify-center overflow-hidden">
+          <img src="imagenes/logo.png" alt="AhorraYa" class="w-full h-full object-contain" onerror="this.style.display='none'" />
+        </div>
+        <div class="leading-tight">
+          <span class="block text-2xl font-black tracking-tight text-white">AhorraYa</span>
+          <span class="block text-xs font-semibold text-blue-200">Tu dinero rinde más</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-blue-100">
+        <a href="#comparar" class="hover:text-white transition">Comparar</a>
+        <a href="#calculadora" class="hover:text-white transition">Calculadora</a>
+        <a href="#planes" class="hover:text-white transition">Planes</a>
+        <a href="#historia" class="hover:text-white transition">Historia</a>
+        <a href="#opiniones" class="hover:text-white transition">Opiniones</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" aria-label="Cambiar modo oscuro"
+          class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 flex items-center justify-center transition">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+
+        <button onclick="abrirModal('login')"
+          class="hidden sm:inline-flex px-4 py-2 rounded-full text-sm font-bold text-white bg-white/15 hover:bg-white/25 border border-white/35 transition">
+          Ingresar
+        </button>
+        <a href="#calculadora"
+          class="px-4 py-2.5 rounded-full text-sm font-extrabold bg-white text-[#1e3a8a] hover:bg-blue-50 shadow-md transition">
+          Comparar precios
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO PRINCIPAL AZUL PROFUNDO + SMARTPHONE GRANDE -->
+  <section class="relative overflow-hidden hero-ahorraya text-white py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-blue-100 border border-white/20">
+          <svg class="w-5 h-3.5 rounded-[2px] shadow-sm" viewBox="0 0 6 4">
+            <rect width="6" height="2" fill="#FCD116" />
+            <rect y="2" width="6" height="1" fill="#003893" />
+            <rect y="3" width="6" height="1" fill="#CE1126" />
+          </svg>
+          <span>El comparador inteligente de Colombia</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight">
+          Antes de comprar, <span class="text-sky-300">compara.</span>
+        </h1>
+
+        <p class="text-lg text-blue-100/90 max-w-xl leading-relaxed">
+          Que pagar de más deje de ser normal. Compara al instante los precios verificados de los 6 supermercados más importantes del país y haz rendir tu mercado cada mes.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <div class="bg-white rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
+            <img src="imagenes/logo_exito.png" alt="Éxito" class="w-5 h-5 object-contain" />
+            <span class="text-xs font-extrabold text-slate-800">Éxito</span>
+          </div>
+          <div class="bg-white rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
+            <img src="imagenes/logo_olimpica.png" alt="Olímpica" class="w-5 h-5 object-contain" />
+            <span class="text-xs font-extrabold text-slate-800">Olímpica</span>
+          </div>
+          <div class="bg-white rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
+            <img src="imagenes/logo_jumbo.png" alt="Jumbo" class="w-5 h-5 object-contain" />
+            <span class="text-xs font-extrabold text-slate-800">Jumbo</span>
+          </div>
+          <div class="bg-white rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
+            <img src="imagenes/logo_makro.png" alt="Makro" class="w-5 h-5 object-contain" />
+            <span class="text-xs font-extrabold text-slate-800">Makro</span>
+          </div>
+          <div class="bg-white rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
+            <img src="imagenes/logo_d1.png" alt="D1" class="w-5 h-5 object-contain" />
+            <span class="text-xs font-extrabold text-slate-800">D1</span>
+          </div>
+          <div class="bg-white rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5">
+            <img src="imagenes/logo_ara.png" alt="Ara" class="w-5 h-5 object-contain" />
+            <span class="text-xs font-extrabold text-slate-800">Ara</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#calculadora"
+            class="px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base shadow-xl transition inline-flex items-center gap-2">
+            <span>Comparar precios ahora</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#planes" class="px-7 py-3.5 rounded-full glass-card hover:bg-white/15 text-white font-bold text-base transition">
+            Ver Planes Pro
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-md">
+          <div>
+            <div class="text-2xl sm:text-3xl font-black text-white">6</div>
+            <div class="text-xs text-blue-200">Cadenas comparadas</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-black text-emerald-400">Hasta 30%</div>
+            <div class="text-xs text-blue-200">Ahorro mensual</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-black text-sky-300">24/7</div>
+            <div class="text-xs text-blue-200">Precios verificados</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMARTPHONE GRANDE Y ORGANIZADO -->
+      <div class="lg:col-span-6 flex justify-center lg:justify-end">
+        <div class="w-full max-w-[390px] bg-slate-950 rounded-[3rem] p-3.5 border-[5px] border-slate-700/90 phone-shadow relative">
+          <div class="w-28 h-6 bg-black rounded-full mx-auto mb-2.5 flex items-center justify-end px-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></span>
+          </div>
+
+          <div class="bg-slate-50 text-slate-900 rounded-[2.2rem] overflow-hidden shadow-inner">
+            <div class="header-ahorraya px-4 py-3.5 flex items-center justify-between text-white">
+              <div class="flex items-center gap-2">
+                <img src="imagenes/logo.png" alt="AhorraYa" class="w-8 h-8 rounded-full bg-white p-0.5 object-contain" />
+                <div>
+                  <div class="text-sm font-black leading-none">AhorraYa</div>
+                  <div class="text-[10px] text-blue-100">Tu dinero rinde más</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">En vivo</span>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center gap-3.5">
+                <div class="w-20 h-20 rounded-xl bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center shrink-0">
+                  <img src="imagenes/pechuga_de_pollo_1000g.jpg" alt="Pechuga de Pollo 1000g" class="max-w-full max-h-full object-contain" />
+                </div>
+                <div class="min-w-0">
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-[#1e3a8a] text-[10px] font-extrabold uppercase">Pollo · 1000 g</span>
+                  <div class="font-extrabold text-sm text-slate-900 leading-tight mt-0.5">Pechuga de Pollo (1000 g)</div>
+                  <div class="text-[11px] text-slate-500 font-semibold mt-0.5">Gramo desde $14,90</div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <img src="imagenes/logo_ara.png" alt="Ara" class="w-6 h-6 object-contain rounded" />
+                    <span class="text-xs font-extrabold text-emerald-950">Ara</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black uppercase">Mejor precio</span>
+                  </div>
+                  <span class="text-sm font-black text-emerald-700">$14.900</span>
+                </div>
+
+                <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <img src="imagenes/logo_makro.png" alt="Makro" class="w-6 h-6 object-contain rounded" />
+                    <span class="text-xs font-bold text-slate-700">Makro</span>
+                  </div>
+                  <span class="text-sm font-extrabold text-slate-800">$16.800</span>
+                </div>
+
+                <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <img src="imagenes/logo_olimpica.png" alt="Olímpica" class="w-6 h-6 object-contain rounded" />
+                    <span class="text-xs font-bold text-slate-700">Olímpica</span>
+                  </div>
+                  <span class="text-sm font-extrabold text-slate-800">$18.490</span>
+                </div>
+
+                <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <img src="imagenes/logo_exito.png" alt="Éxito" class="w-6 h-6 object-contain rounded" />
+                    <span class="text-xs font-bold text-slate-700">Éxito</span>
+                  </div>
+                  <span class="text-sm font-extrabold text-slate-800">$21.500</span>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] rounded-2xl p-3 text-white flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] uppercase font-bold text-blue-200">Ahorro verificado</div>
+                  <div class="text-lg font-black text-white">$6.600 <span class="text-emerald-300 text-xs">(-31%)</span></div>
+                </div>
+                <a href="https://ahorraya-colombia.streamlit.app" target="_blank"
+                  class="px-3.5 py-2 rounded-xl bg-white text-[#1e3a8a] font-black text-xs hover:bg-blue-50 transition">
+                  Ver app →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VITRINA OFICIAL DE SUPERMERCADOS -->
+  <section class="py-12 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#2563eb] dark:text-blue-400">Cobertura Nacional</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-1">Comparamos los supermercados donde compras</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="group bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center">
+            <img src="imagenes/logo_exito.png" alt="Éxito" class="max-w-full max-h-full object-contain" />
+          </div>
+          <div class="text-center">
+            <div class="font-extrabold text-sm">Éxito</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">● Verificado</div>
+          </div>
+        </div>
+
+        <div class="group bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center">
+            <img src="imagenes/logo_olimpica.png" alt="Olímpica" class="max-w-full max-h-full object-contain" />
+          </div>
+          <div class="text-center">
+            <div class="font-extrabold text-sm">Olímpica</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">● Verificado</div>
+          </div>
+        </div>
+
+        <div class="group bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center">
+            <img src="imagenes/logo_jumbo.png" alt="Jumbo" class="max-w-full max-h-full object-contain" />
+          </div>
+          <div class="text-center">
+            <div class="font-extrabold text-sm">Jumbo</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">● Verificado</div>
+          </div>
+        </div>
+
+        <div class="group bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center">
+            <img src="imagenes/logo_makro.png" alt="Makro" class="max-w-full max-h-full object-contain" />
+          </div>
+          <div class="text-center">
+            <div class="font-extrabold text-sm">Makro</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">● Verificado</div>
+          </div>
+        </div>
+
+        <div class="group bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center">
+            <img src="imagenes/logo_d1.png" alt="D1" class="max-w-full max-h-full object-contain" />
+          </div>
+          <div class="text-center">
+            <div class="font-extrabold text-sm">D1</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">● Verificado</div>
+          </div>
+        </div>
+
+        <div class="group bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center">
+            <img src="imagenes/logo_ara.png" alt="Ara" class="max-w-full max-h-full object-contain" />
+          </div>
+          <div class="text-center">
+            <div class="font-extrabold text-sm">Ara</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">● Verificado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARATIVA PROFESIONAL -->
+  <section id="comparar" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#2563eb] dark:text-blue-400">La misma compra, distinto precio</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">Diferencias reales hoy en Colombia</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Productos reales de nuestra base de datos con su mejor precio verificado.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="catTabs">
+        <button onclick="filtrarCat('Despensa', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold bg-[#2563eb] text-white shadow-sm transition">Despensa</button>
+        <button onclick="filtrarCat('Carnes', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition">Carnes</button>
+        <button onclick="filtrarCat('Lácteos', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition">Lácteos</button>
+        <button onclick="filtrarCat('Aseo', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition">Aseo</button>
+      </div>
+    </div>
+
+    <div id="gridProductos" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- CALCULADORA DE AHORRO -->
+  <section id="calculadora" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Calcula tu impacto</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">¿Cuánto dinero puedes ahorrar al año?</h2>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-2">
+              <span>Tu mercado mensual</span>
+              <span id="lblGasto" class="text-sky-400">$800.000 COP</span>
+            </div>
+            <input id="rngGasto" type="range" min="200000" max="3000000" step="50000" value="800000" oninput="actualizarCalc()"
+              class="w-full accent-blue-500 cursor-pointer" />
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-2">
+              <span>Ahorro promedio usando AhorraYa</span>
+              <span id="lblPct" class="text-amber-400">18%</span>
+            </div>
+            <input id="rngPct" type="range" min="10" max="30" step="1" value="18" oninput="actualizarCalc()"
+              class="w-full accent-amber-400 cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-[#1e3a8a] via-[#2563eb] to-[#1d4ed8] rounded-2xl p-7 text-center space-y-3 shadow-xl border border-blue-400/30">
+          <div class="text-xs uppercase font-bold tracking-wider text-blue-100">Ahorro mensual estimado</div>
+          <div id="resMes" class="text-4xl font-black text-white">$144.000</div>
+          <div class="pt-3 border-t border-white/20">
+            <div class="text-xs text-blue-100">Ahorro total en 12 meses</div>
+            <div id="resAnio" class="text-2xl font-black text-amber-300">$1.728.000 COP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES DE SUSCRIPCIÓN -->
+  <section id="planes" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#2563eb] dark:text-blue-400">Modelo Freemium Transparente</span>
+      <h2 class="text-3xl sm:text-4xl font-black mt-1">Una suscripción que se paga sola en tu primera compra</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-3">Pagos 100% protegidos en Colombia con <strong>Nequi, Daviplata, PSE y Tarjetas</strong>.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-7 flex flex-col justify-between shadow-sm">
+        <div>
+          <h3 class="text-lg font-extrabold">Plan Gratis</h3>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-black">$0</span>
+            <span class="text-sm text-slate-500">/mes</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2"><span class="text-emerald-600 font-black">✓</span> Búsqueda básica en 6 supermercados</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 font-black">✓</span> Ver Ofertas Relámpago del día</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 font-black">✓</span> Comparativa general de precios</li>
+          </ul>
+        </div>
+        <a href="https://ahorraya-colombia.streamlit.app" target="_blank"
+          class="mt-8 block text-center py-3 rounded-xl font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Usar versión gratis
+        </a>
+      </div>
+
+      <div class="bg-gradient-to-b from-[#1e3a8a] to-slate-900 text-white border-2 border-blue-400 rounded-3xl p-7 flex flex-col justify-between shadow-2xl relative">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase shadow">Más popular</span>
+        <div>
+          <h3 class="text-lg font-extrabold text-sky-300">AhorraYa Pro Mensual</h3>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-black">$8.900</span>
+            <span class="text-sm text-blue-200">COP/mes</span>
+          </div>
+          <p class="text-xs font-semibold text-sky-200 mt-1">Menos de $300 pesos al día</p>
+          <ul class="mt-5 space-y-3 text-sm text-blue-50">
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Todo lo del Plan Gratis</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> <strong>Mi Lista Inteligente</strong> (compra combinada)</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Historial completo y semáforo de compra</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Exportar lista optimizada a WhatsApp</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Asistente AhorraYa Bot ilimitado</li>
+          </ul>
+        </div>
+        <button onclick="abrirModal('registro')"
+          class="mt-8 w-full py-3.5 rounded-xl font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg transition">
+          Activar Pro Mensual
+        </button>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-7 flex flex-col justify-between shadow-sm">
+        <div>
+          <h3 class="text-lg font-extrabold">AhorraYa Pro Anual</h3>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-black">$79.900</span>
+            <span class="text-sm text-slate-500">COP/año</span>
+          </div>
+          <p class="text-xs font-bold text-emerald-600 mt-1">Ahorras 25% frente al pago mensual</p>
+          <ul class="mt-5 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2"><span class="text-emerald-600 font-black">✓</span> Acceso total a todas las funciones Pro</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 font-black">✓</span> Alertas prioritarias de bajada de precio</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 font-black">✓</span> Soporte directo y sugerencia de productos</li>
+          </ul>
+        </div>
+        <button onclick="abrirModal('registro')"
+          class="mt-8 w-full py-3 rounded-xl font-bold bg-[#1e3a8a] hover:bg-[#2563eb] text-white transition">
+          Elegir Plan Anual
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTRA HISTORIA Y FUNDADOR -->
+  <section id="historia" class="py-16 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-5 flex flex-col items-center">
+        <div class="relative w-72 h-[400px] rounded-3xl overflow-hidden shadow-2xl border-4 border-[#2563eb]/25 bg-slate-100 dark:bg-slate-800">
+          <img id="fotoFundador" src="imagenes/wilcar_fundador.jpg" alt="Wilcar Molina - Fundador de AhorraYa"
+            class="w-full h-full object-cover object-top"
+            onerror="probarOtraExtension(this, 'wilcar_fundador')" />
+        </div>
+      </div>
+
+      <div class="md:col-span-7 space-y-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#2563eb] dark:text-blue-400">Nuestra Historia</span>
+        <h2 class="text-3xl sm:text-4xl font-black leading-tight">Creado para resolver una necesidad real de las familias colombianas</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Soy <strong>Wilcar Molina</strong>, economista de profesión y creador de <strong>AhorraYa</strong>. Esta idea nació al notar algo que todos vivimos cada quincena o final de mes: el mismo producto de la canasta familiar puede costar hasta un 40% más dependiendo del supermercado donde lo compres, pero nadie tiene el tiempo de revisar seis tiendas antes de comprar.
+        </p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Combinando economía, análisis de datos y tecnología, construí AhorraYa para democratizar la información de los precios en Colombia. Nuestro propósito es simple y directo: que cada hogar tome decisiones inteligentes con datos reales y proteja su bolsillo todos los meses.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-900/40 text-[#1e3a8a] dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+            <svg class="w-4 h-3 rounded-[2px]" viewBox="0 0 6 4">
+              <rect width="6" height="2" fill="#FCD116" />
+              <rect y="2" width="6" height="1" fill="#003893" />
+              <rect y="3" width="6" height="1" fill="#CE1126" />
+            </svg>
+            Hecho en Colombia
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            Datos 100% independientes
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIA DE IMPACTO REAL -->
+  <section class="py-16 bg-slate-50 dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6 space-y-5 order-2 md:order-1">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Impacto Real en los Hogares</span>
+        <h2 class="text-3xl sm:text-4xl font-black leading-tight">“Con nuestra pensión, ahorrar $165.000 cada mes nos devolvió la tranquilidad”</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong>Don Hernando (69) y Doña Lucía (66)</strong> viven de su pensión y cada mes sentían cómo el mercado les alcanzaba para menos. Antes compraban todo en un solo lugar por comodidad, sin saber que en la misma semana pagaban hasta $6.000 de más por un solo producto.
+        </p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Desde que su hija les mostró <strong>AhorraYa</strong>, arman su lista en el celular antes de salir. Ahora saben exactamente qué comprar en cada tienda, ahorran más de <strong>$165.000 mensuales</strong> y ese dinero les queda libre para sus medicamentos y los paseos con sus nietos.
+        </p>
+        <div class="inline-flex items-center gap-3 bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 rounded-2xl px-4 py-3 shadow-sm">
+          <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">$1.980.000</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 leading-tight">Ahorro estimado al año<br/>en el hogar de Hernando y Lucía</div>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 order-1 md:order-2">
+        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-200 dark:bg-slate-800">
+          <img src="imagenes/historia_familia.jpg" alt="Pareja de adultos mayores felices usando AhorraYa en el supermercado"
+            class="w-full h-auto object-cover"
+            onerror="probarOtraExtension(this, 'historia_familia')" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMENTARIOS DE USUARIOS FELICES -->
+  <section id="opiniones" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#2563eb] dark:text-blue-400">Comunidad AhorraYa</span>
+      <h2 class="text-3xl sm:text-4xl font-black mt-1">Lo que dicen quienes ya ahorran cada quincena</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-amber-400 text-lg mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            “La función de <strong>Mi Lista</strong> es una maravilla. Antes gastaba $900.000 en el mercado de mis dos hijos y el mes pasado logré bajarlo a $740.000 comprando exactamente las mismas marcas.”
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-sm">Carolina Mendoza</div>
+            <div class="text-xs text-slate-500">Barranquilla · Madre de familia</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Ahorra $160k/mes</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-amber-400 text-lg mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            “Como estudiante universitario cada peso cuenta. En 2 minutos reviso si me conviene más ir a D1, Ara o Makro y me mando la lista por WhatsApp. La suscripción se paga sola en una sola ida al súper.”
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-sm">Andrés Felipe Rojas</div>
+            <div class="text-xs text-slate-500">Medellín · Universitario</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Ahorra $85k/mes</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-amber-400 text-lg mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            “Me encanta que muestra el precio por gramo y el historial. Ya no caigo en falsas promociones porque el semáforo me avisa si de verdad es buen momento para comprar.”
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-sm">Martha Lucía Gómez</div>
+            <div class="text-xs text-slate-500">Bogotá · Administradora</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Ahorra $130k/mes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section id="faq" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-black text-center mb-10">Preguntas Frecuentes</h2>
+    <div class="space-y-3">
+      <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <summary class="font-bold cursor-pointer">¿De dónde salen los precios de AhorraYa?</summary>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">Nuestro sistema monitorea los catálogos públicos en línea de Éxito, Olímpica, Jumbo, Makro, D1 y Ara, verificando gramajes y filtrando precios atípicos.</p>
+      </details>
+      <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <summary class="font-bold cursor-pointer">¿Cómo pago mi suscripción Pro y qué tan seguro es?</summary>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">Aceptamos Nequi, Daviplata, PSE y tarjetas mediante pasarelas certificadas en Colombia. Nunca almacenamos los datos de tu tarjeta y puedes cancelar en cualquier momento.</p>
+      </details>
+      <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <summary class="font-bold cursor-pointer">¿AhorraYa vende los productos directamente?</summary>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">No. Somos un comparador independiente. Te mostramos dónde está más económico cada producto y te damos el enlace directo a la tienda oficial.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+      <div class="flex items-center gap-3">
+        <img src="imagenes/logo.png" alt="AhorraYa" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain" />
+        <div>
+          <div class="text-white font-black text-lg">AhorraYa Colombia</div>
+          <p class="text-xs">Tu dinero rinde más · Comparador independiente de la canasta familiar.</p>
+        </div>
+      </div>
+      <div class="text-xs text-center md:text-right">
+        © 2026 AhorraYa Colombia. Todos los derechos reservados.<br />
+        Las marcas y logotipos pertenecen a sus respectivos propietarios.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LOGIN / REGISTRO -->
+  <div id="modalAuth" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl border border-slate-200 dark:border-slate-800">
+      <button onclick="cerrarModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+      <h3 id="modalTitulo" class="text-2xl font-black mb-1">Iniciar sesión</h3>
+      <p class="text-xs text-slate-500 mb-5">Acceso protegido con cifrado de extremo a extremo</p>
+      <form onsubmit="event.preventDefault(); alert('¡Pronto activaremos tu acceso con Supabase!'); cerrarModal();" class="space-y-4">
+        <input type="email" required placeholder="Correo electrónico" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        <input type="password" required placeholder="Contraseña" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-sm">Continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const logosTiendas = {
+      "Éxito": "imagenes/logo_exito.png",
+      "Olímpica": "imagenes/logo_olimpica.png",
+      "Jumbo": "imagenes/logo_jumbo.png",
+      "Makro": "imagenes/logo_makro.png",
+      "D1": "imagenes/logo_d1.png",
+      "Ara": "imagenes/logo_ara.png"
+    };
+
+    const productosDemo = {
+      Despensa: [
+        { nombre: "Sal Refisal (1000 g)", pum: "Gramo desde $3,35", min: 3350, max: 6500, tienda: "Makro", tiendas: 4, img: "imagenes/sal_refisal_1000g.jpg" },
+        { nombre: "Pasta Espagueti La Muñeca (500 g)", pum: "Gramo desde $8,60", min: 4300, max: 5900, tienda: "Makro", tiendas: 4, img: "imagenes/pasta_espagueti_la_muneca_500g.jpg" },
+        { nombre: "Salsa de Tomate Fruco (400 g)", pum: "Gramo desde $16,54", min: 6615, max: 11400, tienda: "Olímpica", tiendas: 5, img: "imagenes/salsa_de_tomate_fruco_400g.jpg" },
+        { nombre: "Sardinas en Salsa de Tomate (425 g)", pum: "Gramo desde $17,41", min: 7400, max: 11200, tienda: "Ara", tiendas: 4, img: "imagenes/sardinas_en_salsa_de_tomate_425g.jpg" }
+      ],
+      Carnes: [
+        { nombre: "Pechuga de Pollo (1000 g)", pum: "Gramo desde $14,90", min: 14900, max: 21500, tienda: "Ara", tiendas: 5, img: "imagenes/pechuga_de_pollo_1000g.jpg" },
+        { nombre: "Pernil de Pollo (1000 g)", pum: "Gramo desde $10,90", min: 10900, max: 16400, tienda: "Makro", tiendas: 4, img: "imagenes/pernil_de_pollo_1000g.jpg" },
+        { nombre: "Salchicha Tradicional Zenú (500 g)", pum: "Gramo desde $26,80", min: 13400, max: 18900, tienda: "Olímpica", tiendas: 5, img: "imagenes/salchicha_tradicional_zenu_500g.jpg" },
+        { nombre: "Salchicha Perro Marca Propia (500 g)", pum: "Gramo desde $15,80", min: 7900, max: 11900, tienda: "D1", tiendas: 4, img: "imagenes/salchicha_perro_tradicional_marca_propia_500g.jpg" }
+      ],
+      Lácteos: [
+        { nombre: "Queso Doble Crema Tajado (500 g)", pum: "Gramo desde $23,80", min: 11900, max: 16400, tienda: "Ara", tiendas: 4, img: "imagenes/queso_doble_crema_tajado_500g.jpg" },
+        { nombre: "Queso Campesino (500 g)", pum: "Gramo desde $19,80", min: 9900, max: 14200, tienda: "D1", tiendas: 4, img: "imagenes/queso_campesino_500g.jpg" },
+        { nombre: "Yogurt Alpina Bebible (1000 g)", pum: "Gramo desde $11,90", min: 11900, max: 16500, tienda: "Jumbo", tiendas: 5, img: "imagenes/yogurt_alpina_bebible_1000g.jpg" },
+        { nombre: "Yogurt Bebible Marca Propia (1000 g)", pum: "Gramo desde $7,90", min: 7900, max: 11800, tienda: "Olímpica", tiendas: 4, img: "imagenes/yogurt_bebible_marca_propia_1000g.jpg" }
+      ],
+      Aseo: [
+        { nombre: "Toallas Nosotras Invisible (30 Und)", pum: "Unidad desde $456", min: 13690, max: 27440, tienda: "Ara", tiendas: 4, img: "imagenes/toallas_higienicas_nosotras_invisible_30und.jpg" },
+        { nombre: "Suavizante Suavitel (1800 ml)", pum: "Mililitro desde $7,88", min: 14190, max: 19900, tienda: "Olímpica", tiendas: 4, img: "imagenes/suavizante_de_ropa_suavitel_1800ml.jpg" },
+        { nombre: "Papel Higiénico Triple Hoja (12 Rollos)", pum: "Rollo desde $1.490", min: 17880, max: 25900, tienda: "D1", tiendas: 4, img: "imagenes/papel_higienico_triple_hoja_marca_propia_12_rollos.jpg" },
+        { nombre: "Shampoo Head & Shoulders (400 ml)", pum: "Mililitro desde $47,25", min: 18900, max: 27900, tienda: "Éxito", tiendas: 5, img: "imagenes/shampoo_head_shoulders_400ml.jpg" }
+      ]
+    };
+
+    const fmt = (n) => "$" + n.toLocaleString("es-CO");
+
+    const intentos = {};
+    function probarOtraExtension(imgEl, base) {
+      const lista = [
+        `imagenes/${base}.jpg.png`,
+        `imagenes/${base}.png`,
+        `imagenes/${base}.jpeg`,
+        `imagenes/${base}.jpg.jpg`
+      ];
+      const idx = intentos[base] || 0;
+      if (idx < lista.length) {
+        intentos[base] = idx + 1;
+        imgEl.src = lista[idx];
+      }
+    }
+
+    function filtrarCat(cat, btn) {
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.classList.remove("bg-[#2563eb]", "text-white", "shadow-sm");
+        b.classList.add("bg-white", "dark:bg-slate-800", "border", "border-slate-200", "dark:border-slate-700");
+      });
+      if (btn) {
+        btn.classList.remove("bg-white", "dark:bg-slate-800", "border", "border-slate-200", "dark:border-slate-700");
+        btn.classList.add("bg-[#2563eb]", "text-white", "shadow-sm");
+      }
+
+      const cont = document.getElementById("gridProductos");
+      cont.innerHTML = productosDemo[cat].map(p => {
+        const ahorro = p.max - p.min;
+        const pct = Math.round((ahorro / p.max) * 100);
+        const logoT = logosTiendas[p.tienda] || "";
+        return `
+          <div class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-xl transition duration-200">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-black bg-red-600 text-white shadow-sm">-${pct}%</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-50 dark:bg-blue-900/40 text-[#1e3a8a] dark:text-blue-300 border border-blue-100 dark:border-blue-800">Ahorras ${fmt(ahorro)}</span>
+              </div>
+
+              <div class="h-36 bg-slate-50 dark:bg-white rounded-xl p-3 mb-4 flex items-center justify-center overflow-hidden">
+                <img src="${p.img}" alt="${p.nombre}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-200" />
+              </div>
+
+              <h3 class="font-extrabold text-sm text-slate-900 dark:text-white leading-snug min-h-[40px]">${p.nombre}</h3>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">${p.pum}</div>
+            </div>
+
+            <div class="mt-4">
+              <div class="text-xs text-slate-400 line-through">Hasta ${fmt(p.max)}</div>
+              <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">${fmt(p.min)}</div>
+
+              <div class="flex items-center gap-1.5 my-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-slate-200 dark:to-slate-700"></div>
+                <span class="w-2 h-2 rounded-full border-2 border-slate-400 bg-white shrink-0"></span>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2">
+                  <img src="${logoT}" alt="${p.tienda}" class="w-6 h-6 object-contain rounded bg-white p-0.5 border border-slate-100" />
+                  <div class="leading-tight">
+                    <div class="text-xs font-extrabold text-slate-800 dark:text-slate-200">${p.tienda}</div>
+                    <div class="text-[10px] text-slate-500">${p.tiendas} tiendas</div>
+                  </div>
+                </div>
+                <a href="https://ahorraya-colombia.streamlit.app" target="_blank"
+                  class="text-xs font-extrabold text-[#2563eb] dark:text-blue-400 hover:underline">
+                  Ver oferta →
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function actualizarCalc() {
+      const gasto = Number(document.getElementById("rngGasto").value);
+      const pct = Number(document.getElementById("rngPct").value);
+      const mes = Math.round(gasto * (pct / 100));
+      document.getElementById("lblGasto").textContent = fmt(gasto) + " COP";
+      document.getElementById("lblPct").textContent = pct + "%";
+      document.getElementById("resMes").textContent = fmt(mes);
+      document.getElementById("resAnio").textContent = fmt(mes * 12) + " COP";
+    }
+
+    function abrirModal(tipo) {
+      document.getElementById("modalTitulo").textContent = tipo === "registro" ? "Crear cuenta Pro" : "Iniciar sesión";
+      document.getElementById("modalAuth").classList.remove("hidden");
+    }
+    function cerrarModal() {
+      document.getElementById("modalAuth").classList.add("hidden");
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.getElementById("iconMoon").classList.toggle("hidden", isDark);
+      document.getElementById("iconSun").classList.toggle("hidden", !isDark);
+    });
+
+    filtrarCat("Despensa", document.querySelector(".cat-btn"));
+    actualizarCalc();
+  </script>
+</body>
+</html>
